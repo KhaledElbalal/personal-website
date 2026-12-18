@@ -186,6 +186,22 @@ export type SiteSettings = {
   siteName?: string;
   heroHeading?: string;
   heroIntro?: string;
+  aboutHeadline?: string;
+  aboutBody?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: never;
+    markDefs?: null;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  aboutCta?: string;
   email?: string;
   avatar?: {
     asset?: SanityImageAssetReference;
@@ -312,8 +328,7 @@ export type Post = {
           _type: "span";
           _key: string;
         }>;
-        style?:
-          "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+        style?: "normal" | "h2" | "h3" | "blockquote";
         listItem?: "bullet" | "number";
         markDefs?: Array<
           | {
@@ -598,8 +613,7 @@ export type POST_BY_SLUG_QUERY_RESULT = {
           _type: "span";
           _key: string;
         }>;
-        style?:
-          "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+        style?: "blockquote" | "h2" | "h3" | "normal";
         listItem?: "bullet" | "number";
         markDefs?: Array<
           | {
@@ -893,11 +907,27 @@ export type SKILLS_QUERY_RESULT = Array<{
 
 // Source: ../sanity/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_type == "siteSettings"][0] { siteName, heroHeading, heroIntro, socialLinks, footerText, email, avatar, authorRole, authorBio }
+// Query: *[_type == "siteSettings"][0] { siteName, heroHeading, heroIntro, aboutHeadline, aboutBody, aboutCta, socialLinks, footerText, email, avatar, authorRole, authorBio }
 export type SITE_SETTINGS_QUERY_RESULT = {
   siteName: string | null;
   heroHeading: string | null;
   heroIntro: string | null;
+  aboutHeadline: string | null;
+  aboutBody: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: never;
+    markDefs?: null;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  aboutCta: string | null;
   socialLinks: Array<{
     platform?: "codeforces" | "github" | "linkedin";
     url?: string;
@@ -929,6 +959,6 @@ declare module "@sanity/client" {
     '*[_type == "experience"] | order(startDate desc, order asc) {\n    _id, type, title, organization, detail, startDate, endDate, current,\n    location, tags, metric, logo, featured, order\n  }': EXPERIENCE_QUERY_RESULT;
     '*[_type == "qualificationsPage"][0] {\n    intro,\n    "cvUrl": cv.asset->url,\n    stats\n  }': QUALIFICATIONS_PAGE_QUERY_RESULT;
     '*[_type == "skill"] | order(order asc) { _id, role, description, items, path }': SKILLS_QUERY_RESULT;
-    '*[_type == "siteSettings"][0] { siteName, heroHeading, heroIntro, socialLinks, footerText, email, avatar, authorRole, authorBio }': SITE_SETTINGS_QUERY_RESULT;
+    '*[_type == "siteSettings"][0] { siteName, heroHeading, heroIntro, aboutHeadline, aboutBody, aboutCta, socialLinks, footerText, email, avatar, authorRole, authorBio }': SITE_SETTINGS_QUERY_RESULT;
   }
 }

@@ -92,7 +92,12 @@ export default async function Home() {
         kind={HERO_KIND}
         links={resolveSocialLinks(settings?.socialLinks ?? undefined)}
       />
-      <About contactHref={contact} />
+      <About
+        contactHref={contact}
+        headline={settings?.aboutHeadline}
+        body={settings?.aboutBody}
+        cta={settings?.aboutCta}
+      />
       <Capabilities skills={skills.length ? skills : DEFAULT_SKILLS} />
       <CareerBar stages={stages} />
       <GitLog entries={toTimelineEntries(experience)} />
