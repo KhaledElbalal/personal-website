@@ -35,6 +35,8 @@ type Block = {
   title?: string;
   collapsed?: boolean;
   body?: Block[];
+  // dataTable
+  rows?: { cells?: (string | null)[] | null }[];
 } & DiagramBlockLike;
 
 // Callouts become GitHub-style alerts, which assistants read as asides.
@@ -95,6 +97,16 @@ function spansToMarkdown(block: Block, notes?: Notes) {
       return text;
     })
     .join("");
+}
+
+function tableToMarkdown(b: Block): string[] {
+  const rows = (b.rows ?? []).map((r) => (r.cells ?? []).map((c) => (c ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ")));
+  if (rows.length < 2) return [];
+  const width = Math.max(...rows.map((r) => r.length));
+  const line = (cells: string[]) => `| ${Array.from({ length: width }, (_, i) => cells[i] ?? "").join(" | ")} |`;
+  const out = [line(rows[0]), `|${" --- |".repeat(width)}`, ...rows.slice(1).map(line)];
+  if (b.caption) out.push("", `_${b.caption}_`);
+  return out;
 }
 
 function pageNamesOf(diagram?: DiagramBlockLike): string[] {
@@ -171,6 +183,9 @@ function blocksToMarkdown(blocks: Block[], notes?: Notes): string {
       }
       case "diagram":
         out.push(diagramToMarkdown(b));
+        break;
+      case "dataTable":
+        out.push(...tableToMarkdown(b));
         break;
     }
   });

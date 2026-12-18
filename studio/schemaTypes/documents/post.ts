@@ -224,6 +224,7 @@ export const post = defineType({
         defineArrayMember({ type: "codeTabs" }),
         defineArrayMember({ type: "callout" }),
         defineArrayMember({ type: "walkthrough" }),
+        defineArrayMember({ type: "dataTable" }),
       ],
     }),
   ],

@@ -57,6 +57,7 @@ type BodyBlock = {
   tabs?: { code?: string | null }[] | null;
   body?: BodyBlock[] | null;
   steps?: { title?: string | null; text?: BodyBlock[] | null }[] | null;
+  rows?: { cells?: (string | null)[] | null }[] | null;
 };
 
 export type Heading = { id: string; text: string; level: "h2" | "h3" };
@@ -85,6 +86,7 @@ function bodyWords(body: BodyBlock[]): number {
     // Tabs show one variant at a time: count the longest, not all of them.
     if (b._type === "codeTabs") return total + Math.max(0, ...(b.tabs ?? []).map((t) => countWords(t.code)));
     if (b._type === "callout") return total + bodyWords(b.body ?? []);
+    if (b._type === "dataTable") return total + (b.rows ?? []).reduce((n, r) => n + countWords((r.cells ?? []).join(" ")), 0);
     if (b._type === "walkthrough") {
       const code = typeof b.code === "object" ? b.code?.code : null;
       const steps = (b.steps ?? []).reduce((n, s) => n + countWords(s.title) + bodyWords(s.text ?? []), 0);

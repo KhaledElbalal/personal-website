@@ -15,6 +15,17 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type DataTable = {
+  _type: "dataTable";
+  caption?: string;
+  rowHeaders?: boolean;
+  rows?: Array<{
+    cells?: Array<string>;
+    _type: "tableRow";
+    _key: string;
+  }>;
+};
+
 export type Walkthrough = {
   _type: "walkthrough";
   title?: string;
@@ -378,6 +389,9 @@ export type Post = {
     | ({
         _key: string;
       } & Walkthrough)
+    | ({
+        _key: string;
+      } & DataTable)
   >;
 };
 
@@ -485,6 +499,7 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | DataTable
   | Walkthrough
   | Callout
   | CodeTabs
@@ -739,6 +754,17 @@ export type POST_BY_SLUG_QUERY_RESULT = {
           _key: string;
         }>;
         caption?: string;
+      }
+    | {
+        _key: string;
+        _type: "dataTable";
+        caption?: string;
+        rowHeaders?: boolean;
+        rows?: Array<{
+          cells?: Array<string>;
+          _type: "tableRow";
+          _key: string;
+        }>;
       }
     | {
         _key: string;
