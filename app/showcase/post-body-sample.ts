@@ -170,4 +170,16 @@ export const POST_BODY_SAMPLE = [
     tone: "tip",
     body: [p("k3p", span("Run with "), span("PYTHONASYNCIODEBUG=1", ["code"]), span(" to log any callback that holds the loop for longer than 100 ms."))],
   },
+  {
+    _type: "dataTable",
+    _key: "t1",
+    caption: "Echo server throughput, 10,000 concurrent connections",
+    rowHeaders: true,
+    rows: [
+      { _key: "t1h", cells: ["Server", "Requests/s", "p99 latency (ms)", "Memory (MB)"] },
+      { _key: "t1a", cells: ["Thread per connection", "41,200", "38.5", "1,240"] },
+      { _key: "t1b", cells: ["asyncio", "58,900", "12.1", "96"] },
+      { _key: "t1c", cells: ["asyncio + uvloop", "112,400", "6.4", "88"] },
+    ],
+  },
 ];

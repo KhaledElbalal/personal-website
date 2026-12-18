@@ -3,6 +3,7 @@ import { post } from "./documents/post";
 import { skill } from "./documents/skill";
 import { callout } from "./objects/callout";
 import { code, codeTabs } from "./objects/code";
+import { dataTable } from "./objects/dataTable";
 import { diagram } from "./objects/diagram";
 import { walkthrough } from "./objects/walkthrough";
 import { qualificationsPage } from "./singletons/qualificationsPage";
@@ -19,4 +20,5 @@ export const schemaTypes = [
   codeTabs,
   callout,
   walkthrough,
+  dataTable,
 ];

@@ -9,6 +9,7 @@ import {
   type CodeValue,
 } from "@/components/content/CodeCell";
 import { CodeTabs } from "@/components/content/CodeTabs";
+import { DataTable, type DataTableValue } from "@/components/content/DataTable";
 import { DiagramFigure } from "@/components/content/DiagramFigure";
 import { Sidenote } from "@/components/content/Sidenote";
 import { WalkthroughBlock, type WalkthroughValue } from "@/components/content/WalkthroughBlock";
@@ -88,6 +89,7 @@ function buildComponents(
           />
         </div>
       ),
+      dataTable: ({ value }) => <DataTable value={value as DataTableValue} />,
       callout: ({ value }) => {
         if (!value?.body?.length) return null;
         return (
