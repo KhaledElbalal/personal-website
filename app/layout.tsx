@@ -72,7 +72,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "Frontend Developer",
       "Machine Learning",
       "Next.js Portfolio",
-      "Competitive Programming",
     ],
     authors: [{ name, url: SITE_URL }],
     creator: name,

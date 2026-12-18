@@ -101,7 +101,7 @@ export default async function ShowcasePage() {
         <PageHeader
           as="h2"
           title="Qualifications"
-          intro="A data science degree with honors from Cairo University, software engineering at Cegedim since 2024, and my programming contest results."
+          intro="Most of my work so far has been making slow data pipelines fast and turning machine learning into tools people can actually use."
           actions={<Button href="#">Download CV ↓</Button>}
           aside={
             <div className="flex flex-wrap gap-x-8 gap-y-4">

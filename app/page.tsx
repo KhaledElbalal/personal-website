@@ -41,13 +41,6 @@ const DEFAULT_SKILLS = [
       "Bachelor's in Data Science with hands-on experience in building and deploying classical machine learning models. Experienced in Agentic AI and LLMs.",
     items: ["python", "pandas", "numpy", "scikit-learn", "tensorflow", "llms", "agentic-ai"],
   },
-  {
-    _id: "competitive",
-    role: "Competitive Programming",
-    description:
-      "Sharpening problem-solving through algorithmic contests and hundreds of solved problems across online judges.",
-    items: ["cpp", "stl", "algorithms", "codeforces", "leetcode"],
-  },
 ];
 
 // "ML PROJECT" -> "ML project"; short acronyms like "AI/ML" stay as typed.

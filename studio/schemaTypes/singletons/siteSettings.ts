@@ -49,7 +49,7 @@ export const siteSettings = defineType({
       type: "text",
       rows: 2,
       fieldset: "about",
-      description: 'The large statement, e.g. "I build intelligent systems and compete in programming contests for fun."',
+      description: 'The large statement, e.g. "I build backend systems and machine learning tools."',
     }),
     defineField({
       name: "aboutBody",

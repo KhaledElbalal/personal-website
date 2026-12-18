@@ -34,4 +34,4 @@ export async function getSiteName(): Promise<string> {
 /** One-line hero sentence (the longer heroIntro lives in Site Settings). */
 export const HERO_SENTENCE =
   "Software engineer building high-performance, intelligent systems.";
-export const HERO_KIND = "Backend · AI & ML · Competitive programming";
+export const HERO_KIND = "Backend · AI & ML";

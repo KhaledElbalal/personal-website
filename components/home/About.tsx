@@ -10,7 +10,7 @@ const PALE = "#cfeeff";
 type AboutBody = NonNullable<NonNullable<SITE_SETTINGS_QUERY_RESULT>["aboutBody"]>;
 
 const DEFAULT_HEADLINE =
-  "I build intelligent systems and compete in programming contests for fun.";
+  "I build backend systems and machine learning tools.";
 const DEFAULT_CTA = "If you have something hard that needs building, write to me.";
 
 function Hl({ c, children }: { c: string; children: ReactNode }) {
@@ -43,9 +43,7 @@ function DefaultBody() {
       more than <Hl c={JEANS}>100 million FHIR records</Hl> and cut its run time
       from <Hl c={MAYA}>twelve hours to under two</Hl>. Before that I interned at
       Nestlé on the H2R contact-centre problem, and since 2019 I have built
-      client websites as a junior developer. I am a{" "}
-      <Hl c={PALE}>Codeforces Specialist</Hl> and a finalist at the Egyptian
-      Collegiate Programming Contest, and right now I am building Roomba, an
+      client websites as a junior developer. Right now I am building Roomba, an
       agentic AI for coding tasks.
     </>
   );

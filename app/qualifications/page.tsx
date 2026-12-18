@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 const DEFAULT_INTRO =
-  "A data science degree with honors from Cairo University, software engineering at Cegedim since 2024, and my programming contest results.";
+  "Most of my work so far has been making slow data pipelines fast and turning machine learning into tools people can actually use.";
 
 export default async function QualificationsPage() {
   const [page, experience] = await Promise.all([
